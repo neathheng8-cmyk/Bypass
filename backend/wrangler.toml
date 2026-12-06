@@ -1,0 +1,9 @@
+name = "dog-bypass-api"
+main = "worker.js"
+compatibility_date = "2026-12-06"
+
+[vars]
+# Replace with your exact GitHub Pages origin, e.g. https://YOURNAME.github.io
+ALLOWED_ORIGIN = "https://YOURNAME.github.io"
+# Optional: comma-separated allowlist of target hostnames.
+# ALLOWED_TARGET_HOSTS = "links.example.com,short.example.net"
