@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Dog Bypass — a clean link processing dashboard.">
+  <title>Dog Bypass — Link Processor</title>
+  <link rel="icon" href="assets/dog.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="./" aria-label="Dog Bypass home">
+      <span class="brand-mark"><img src="assets/dog.svg" alt=""></span>
+      <span>DOG<span class="brand-accent">BYPASS</span><small>LINK WORKSPACE</small></span>
+    </a>
+    <nav class="top-nav">
+      <a class="active" href="#workspace">Workspace</a>
+      <a href="#history">History</a>
+      <a href="#about">About</a>
+    </nav>
+    <span class="status-pill"><i></i><span id="apiStatus">API not configured</span></span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> SIMPLE · FAST · RESPONSIVE</div>
+      <h1>Link processing,<br><span>made simple.</span></h1>
+      <p>Submit a link supported by your configured, authorized processing provider. Review the result before opening it.</p>
+    </section>
+
+    <section class="workspace panel" id="workspace">
+      <div class="panel-head">
+        <div><div class="section-kicker">WORKSPACE</div><h2>Process your link</h2></div>
+        <div class="mode-switch" role="tablist" aria-label="Processing mode">
+          <button class="mode active" id="singleTab" role="tab" aria-selected="true">Single link</button>
+          <button class="mode" id="bulkTab" role="tab" aria-selected="false">Bulk links</button>
+        </div>
+      </div>
+
+      <div id="singlePanel">
+        <label for="singleUrl">SOURCE URL</label>
+        <div class="input-wrap"><span class="input-icon">↗</span><input id="singleUrl" type="url" placeholder="https://example.com/your-link" autocomplete="url"><button class="clear-btn" id="clearSingle" aria-label="Clear URL">×</button></div>
+        <div class="input-hint">Paste a complete http:// or https:// URL.</div>
+        <button class="primary-btn" id="processSingle"><span>⚡</span> Process link <span class="btn-arrow">→</span></button>
+      </div>
+
+      <div id="bulkPanel" hidden>
+        <label for="bulkUrls">SOURCE URLS <span class="label-note">ONE URL PER LINE · UP TO 10</span></label>
+        <textarea id="bulkUrls" rows="6" placeholder="https://example.com/link-one&#10;https://example.com/link-two"></textarea>
+        <div class="input-hint">Only submit links you are permitted to process.</div>
+        <button class="primary-btn" id="processBulk"><span>⚡</span> Process links <span class="btn-arrow">→</span></button>
+      </div>
+
+      <div id="progress" class="progress" hidden><span class="spinner"></span><span id="progressText">Processing…</span></div>
+      <div id="errorBox" class="notice error" hidden role="alert"></div>
+      <div id="results" class="results" hidden aria-live="polite"></div>
+    </section>
+
+
+    <section class="delta-checker panel" id="delta-checker">
+      <div class="section-kicker">DELTA LINK CHECKER</div>
+      <h2>Check a Delta link</h2>
+      <p class="checker-copy">Validate a link, inspect its domain, then copy or open it. This tool does not skip or remove Delta key verification.</p>
+      <label for="deltaUrl">DELTA LINK</label>
+      <div class="input-wrap"><span class="input-icon">↗</span><input id="deltaUrl" type="url" placeholder="Paste your Delta link here" autocomplete="url"><button class="clear-btn" id="clearDelta" aria-label="Clear Delta link">×</button></div>
+      <button class="primary-btn" id="checkDelta"><span>✓</span> Check link <span class="btn-arrow">→</span></button>
+      <div id="deltaResult" class="delta-result" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="feature-grid">
+      <article class="feature-card"><span class="feature-icon">↗</span><h3>Single processing</h3><p>Send one supported URL to your configured API.</p></article>
+      <article class="feature-card"><span class="feature-icon">▤</span><h3>Bulk processing</h3><p>Submit up to ten URLs in one session.</p></article>
+      <article class="feature-card"><span class="feature-icon">◷</span><h3>Local history</h3><p>Your recent results stay in this browser.</p></article>
+    </section>
+
+    <section class="history panel" id="history">
+      <div class="panel-head"><div><div class="section-kicker">YOUR ACTIVITY</div><h2>Recent history</h2></div><button class="text-btn" id="clearHistory">Clear history</button></div>
+      <div id="historyList" class="history-list"><div class="empty-state">No processed links yet. Your recent activity will appear here.</div></div>
+    </section>
+
+    <section class="about panel" id="about">
+      <div class="section-kicker">ABOUT DOG BYPASS</div>
+      <h2>Built for a cleaner workflow.</h2>
+      <p>Dog Bypass is an independent front end. Actual processing depends on a backend provider that you configure and are authorized to use. It does not unlock paid content, defeat authentication, or bypass access controls.</p>
+      <div class="safety-note">⚠ Always check the destination domain before opening a returned link. Never enter passwords, private tokens, or sensitive information into an unfamiliar page.</div>
+    </section>
+    <footer>© <span id="year"></span> Dog Bypass <span>·</span> Independent project</footer>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>
